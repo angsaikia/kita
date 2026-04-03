@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kita Shinsuke — Ideals of Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:  #f5f0e8;
+      --stone:  #8c7b6e;
+      --earth:  #4a3728;
+      --rice:   #d4c5a9;
+      --ink:    #1e1612;
+      --off:    #faf8f4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--earth);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem clamp(1.5rem, 6vw, 5rem);
+      z-index: 100;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(245,240,232,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212,197,169,0.35);
+    }
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-tag {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* ── HERO ──────────────────────────────────── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8rem clamp(1.5rem, 8vw, 12rem) 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Speed lines — radiating SVG behind hero text */
+    .speed-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.035;
+    }
+
+    /* Halftone dots — bottom-left accent */
+    .halftone {
+      position: absolute;
+      bottom: 4rem;
+      left: clamp(1.5rem, 5vw, 4rem);
+      width: 100px;
+      height: 100px;
+      background-image: radial-gradient(circle, var(--stone) 1.2px, transparent 1.2px);
+      background-size: 10px 10px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+
+    .hero-inner {
+      max-width: 700px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-kana {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--stone);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 11vw, 8rem);
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.3rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--stone);
+    }
+
+    .hero-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--rice);
+      margin: 2rem auto;
+    }
+
+    .hero-desc {
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.8;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+
+    /* ── SHARED SECTION ────────────────────────── */
+    .section {
+      padding: clamp(5rem, 10vh, 8rem) clamp(1.5rem, 6vw, 5rem);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .label {
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rice);
+      opacity: 0.8;
+    }
+
+    /* ── QUOTE BLOCK ───────────────────────────── */
+    .quote-block {
+      position: relative;
+      margin: 3rem 0;
+      padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3rem);
+      border-left: 2px solid var(--rice);
+    }
+
+    .quote-block blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.45;
+      margin-bottom: 0.8rem;
+    }
+
+    .quote-source {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* ── IDEALS GRID ────────────────────────────── */
+    .ideals-grid {
+      display: grid;
+      gap: 1px;
+      background: var(--rice);
+      border: 1px solid var(--rice);
+      margin-top: 3rem;
+    }
+
+    @media (min-width: 640px) {
+      .ideals-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .ideal-card {
+      background: var(--cream);
+      padding: clamp(1.6rem, 4vw, 2.5rem);
+      position: relative;
+      transition: background 0.2s;
+      overflow: hidden;
+    }
+
+    /* halftone accent on hover */
+    .ideal-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background-image: radial-gradient(circle, var(--stone) 1px, transparent 1px);
+      background-size: 8px 8px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .ideal-card:hover::before { opacity: 0.12; }
+    .ideal-card:hover { background: #f0ebe0; }
+
+    .ideal-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--rice);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .ideal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    .ideal-body {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--stone);
+      line-height: 1.7;
+    }
+
+    /* ── EMPHASIS BAND ─────────────────────────── */
+    .emphasis-band {
+      background: var(--ink);
+      color: var(--cream);
+      padding: clamp(2.5rem, 5vh, 4rem) clamp(1.5rem, 6vw, 5rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .emphasis-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(245,240,232,0.04) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    .emphasis-band-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+
+    .band-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(212,197,169,0.6);
+      margin-bottom: 0.8rem;
+    }
+
+    .band-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--rice);
+      line-height: 1.45;
+      max-width: 560px;
+    }
+
+    /* ── PROSE ─────────────────────────────────── */
+    .prose {
+      font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+      font-weight: 300;
+      color: var(--earth);
+      line-height: 1.85;
+    }
+    .prose + .prose { margin-top: 1.4rem; }
+
+    /* ── ACTION LINE DIVIDER ───────────────────── */
+    .action-divider {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      margin: 0;
+    }
+    .action-divider svg {
+      width: 100%;
+      height: 10px;
+      display: block;
+    }
+
+    /* ── FOOTER ────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      padding: clamp(3rem, 6vh, 5rem) clamp(1.5rem, 6vw, 5rem);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Speed lines in footer */
+    .footer-speedlines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.06;
+    }
+
+    .footer-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--rice);
+      margin-bottom: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-attr {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(140,123,110,0.45);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FADE IN ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.18s; }
+    .d3 { transition-delay: 0.28s; }
+    .d4 { transition-delay: 0.38s; }
+  </style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="#hero" class="nav-name">Kita Shinsuke</a>
+    <span class="nav-tag">北 信介 · Captain</span>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+
+    <!-- Speed lines SVG -->
+    <svg class="speed-lines" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#1e1612" stroke-width="1">
+        <!-- Radiating speed lines from center -->
+        <line x1="400" y1="300" x2="0" y2="0"/>
+        <line x1="400" y1="300" x2="80" y2="0"/>
+        <line x1="400" y1="300" x2="160" y2="0"/>
+        <line x1="400" y1="300" x2="240" y2="0"/>
+        <line x1="400" y1="300" x2="320" y2="0"/>
+        <line x1="400" y1="300" x2="400" y2="0"/>
+        <line x1="400" y1="300" x2="480" y2="0"/>
+        <line x1="400" y1="300" x2="560" y2="0"/>
+        <line x1="400" y1="300" x2="640" y2="0"/>
+        <line x1="400" y1="300" x2="720" y2="0"/>
+        <line x1="400" y1="300" x2="800" y2="0"/>
+        <line x1="400" y1="300" x2="800" y2="75"/>
+        <line x1="400" y1="300" x2="800" y2="150"/>
+        <line x1="400" y1="300" x2="800" y2="225"/>
+        <line x1="400" y1="300" x2="800" y2="300"/>
+        <line x1="400" y1="300" x2="800" y2="375"/>
+        <line x1="400" y1="300" x2="800" y2="450"/>
+        <line x1="400" y1="300" x2="800" y2="525"/>
+        <line x1="400" y1="300" x2="800" y2="600"/>
+        <line x1="400" y1="300" x2="720" y2="600"/>
+        <line x1="400" y1="300" x2="640" y2="600"/>
+        <line x1="400" y1="300" x2="560" y2="600"/>
+        <line x1="400" y1="300" x2="480" y2="600"/>
+        <line x1="400" y1="300" x2="400" y2="600"/>
+        <line x1="400" y1="300" x2="320" y2="600"/>
+        <line x1="400" y1="300" x2="240" y2="600"/>
+        <line x1="400" y1="300" x2="160" y2="600"/>
+        <line x1="400" y1="300" x2="80" y2="600"/>
+        <line x1="400" y1="300" x2="0" y2="600"/>
+        <line x1="400" y1="300" x2="0" y2="525"/>
+        <line x1="400" y1="300" x2="0" y2="450"/>
+        <line x1="400" y1="300" x2="0" y2="375"/>
+        <line x1="400" y1="300" x2="0" y2="300"/>
+        <line x1="400" y1="300" x2="0" y2="225"/>
+        <line x1="400" y1="300" x2="0" y2="150"/>
+        <line x1="400" y1="300" x2="0" y2="75"/>
+      </g>
+    </svg>
+
+    <div class="halftone"></div>
+
+    <div class="hero-inner">
+      <p class="hero-kana">北 信介</p>
+      <h1>Do what<br>you <em>can.</em></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-desc">
+        Kita Shinsuke doesn't ask others to do what he isn't willing to do himself.
+        He shows up, every day, whether anyone is watching or not.
+      </p>
+    </div>
+  </section>
+
+  <!-- ACTION DIVIDER -->
+  <div class="action-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 10" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <rect x="0" y="3" width="1200" height="1" fill="#d4c5a9" opacity="0.7"/>
+      <rect x="0" y="6" width="1200" height="1" fill="#d4c5a9" opacity="0.3"/>
+    </svg>
+  </div>
+
+  <!-- IDEALS -->
+  <div class="section">
+    <p class="label reveal">His Ideals</p>
+
+    <div class="quote-block reveal d1">
+      <blockquote>
+        "I won't tell people to do what I'm not doing myself. That's the only way I know how to lead."
+      </blockquote>
+      <span class="quote-source">Kita Shinsuke, Haikyuu!!</span>
+    </div>
+
+    <div class="ideals-grid">
+      <div class="ideal-card reveal d1">
+        <div class="ideal-num">01</div>
+        <div class="ideal-title">Show up every day.</div>
+        <p class="ideal-body">
+          Talent fluctuates. Effort doesn't have to. Kita believes the person who turns up consistently — without waiting for motivation — is the one who endures.
+        </p>
+      </div>
+      <div class="ideal-card reveal d2">
+        <div class="ideal-num">02</div>
+        <div class="ideal-title">Lead by example.</div>
+        <p class="ideal-body">
+          He never demands from his teammates what he hasn't already demanded from himself. Authority means nothing without integrity behind it.
+        </p>
+      </div>
+      <div class="ideal-card reveal d3">
+        <div class="ideal-num">03</div>
+        <div class="ideal-title">The basics, perfectly.</div>
+        <p class="ideal-body">
+          Kita isn't the most gifted player. He became irreplaceable by mastering the fundamentals so completely that they never let him down — even under pressure.
+        </p>
+      </div>
+      <div class="ideal-card reveal d4">
+        <div class="ideal-num">04</div>
+        <div class="ideal-title">Quiet over loud.</div>
+        <p class="ideal-body">
+          He doesn't fire people up with speeches. He changes the mood of a room by walking onto the court and doing the right thing — calmly, without announcement.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPHASIS BAND -->
+  <div class="emphasis-band">
+    <div class="emphasis-band-inner">
+      <p class="band-label">What sets him apart</p>
+      <p class="band-text">
+        "Whether or not you can do it is secondary.<br>
+        First ask: did I do everything I could?"
+      </p>
+    </div>
+  </div>
+
+  <!-- ACTION DIVIDER -->
+  <div class="action-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 18" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <rect x="0" y="4" width="1200" height="3" fill="#1e1612"/>
+      <rect x="0" y="10" width="1200" height="1" fill="#1e1612" opacity="0.3"/>
+      <rect x="0" y="14" width="1200" height="1" fill="#1e1612" opacity="0.15"/>
+    </svg>
+  </div>
+
+  <!-- WHAT MAKES HIM DIFFERENT -->
+  <div class="section">
+    <p class="label reveal">The Steady Presence</p>
+
+    <p class="prose reveal d1">
+      Kita's strength isn't in the highlight reel. While others chased flashy plays, he returned to receive. While others burned out chasing peaks, he paced himself across the long run. He understood that consistency, boring and unglamorous, is the rarest discipline.
+    </p>
+    <p class="prose reveal d2">
+      His teammates admired him not because he was brilliant, but because he was <em>steady</em>. In a sport of spikes and blocks and extraordinary moments, Kita reminded everyone that ordinary, done honestly, is its own kind of extraordinary.
+    </p>
+
+    <div class="quote-block reveal d3" style="margin-top: 3rem;">
+      <blockquote>
+        "I'm not the type to fire anyone up. But I want to be someone who, by just being there, raises the team."
+      </blockquote>
+      <span class="quote-source">Kita Shinsuke, Haikyuu!!</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <!-- Speed lines in footer -->
+    <svg class="footer-speedlines" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#f5f0e8" stroke-width="1">
+        <line x1="400" y1="200" x2="0" y2="0"/><line x1="400" y1="200" x2="100" y2="0"/>
+        <line x1="400" y1="200" x2="200" y2="0"/><line x1="400" y1="200" x2="300" y2="0"/>
+        <line x1="400" y1="200" x2="400" y2="0"/><line x1="400" y1="200" x2="500" y2="0"/>
+        <line x1="400" y1="200" x2="600" y2="0"/><line x1="400" y1="200" x2="700" y2="0"/>
+        <line x1="400" y1="200" x2="800" y2="0"/><line x1="400" y1="200" x2="800" y2="100"/>
+        <line x1="400" y1="200" x2="800" y2="200"/><line x1="400" y1="200" x2="800" y2="300"/>
+        <line x1="400" y1="200" x2="800" y2="400"/><line x1="400" y1="200" x2="700" y2="400"/>
+        <line x1="400" y1="200" x2="600" y2="400"/><line x1="400" y1="200" x2="500" y2="400"/>
+        <line x1="400" y1="200" x2="400" y2="400"/><line x1="400" y1="200" x2="300" y2="400"/>
+        <line x1="400" y1="200" x2="200" y2="400"/><line x1="400" y1="200" x2="100" y2="400"/>
+        <line x1="400" y1="200" x2="0" y2="400"/><line x1="400" y1="200" x2="0" y2="300"/>
+        <line x1="400" y1="200" x2="0" y2="200"/><line x1="400" y1="200" x2="0" y2="100"/>
+      </g>
+    </svg>
+    <p class="footer-quote">"Do what you can, when you can."</p>
+    <p class="footer-attr">Kita Shinsuke · 北 信介 · #1</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
